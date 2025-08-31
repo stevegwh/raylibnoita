@@ -3,33 +3,32 @@
 //
 
 #pragma once
-#include <map>
-#include <string>
+#include "raylib.h"
 #include "Block.hpp"
+#include "Constants.hpp"
+#include <array>
+#include <functional>
+#include <unordered_map>
 
 class Grid
 {
-protected:
-    Grid() {}
-    static Grid* instance_;
-public:
-    /**
-    * Singletons should not be cloneable.
-    */
-    Grid(Grid &other) = delete;
-    /**
-     * Singletons should not be assignable.
-     */
-    void operator=(const Grid &) = delete;
 
-    static Grid *GetInstance();
-    
-    std::map<std::string, Block*> gridSquares;
-    static std::string GetGridKey(int x, int y)
-    {
-        return std::to_string(x) + std::string("-") + std::to_string(y);
-    }
-    void PlaceSand(int mouseX, int mouseY);
+    std::unordered_map<GridTypes, std::function<void(Grid&, int)>> updateFunctions;
+
+
+public:
+    static constexpr int GRID_WIDTH = screenWidth / BLOCK_SIZE;
+    static constexpr int GRID_HEIGHT = screenHeight / BLOCK_SIZE;
+    Grid();
+    std::array<Block, screenWidth * screenHeight> gridSquares = {};
+    [[nodiscard]] const Block& GetBlockAtPos(int x, int y) const;
+    [[nodiscard]] const Block& GetBlockAtPos(Vector2 pos) const;
+    void AddBlockAtPos(int x, int y, GridTypes gridType);
+
+    static int GridPosToIndex(int x, int y);
+    static Vector2 IndexToGridPos(int i) ;
+    void Update();
+    void Draw() const;
 
 };
 

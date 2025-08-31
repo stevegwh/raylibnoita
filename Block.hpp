@@ -5,7 +5,9 @@
 #pragma once
 
 #include <raylib.h>
-#include <string>
+#include <unordered_map>
+
+class Grid;
 
 enum GridTypes
 {
@@ -14,19 +16,14 @@ enum GridTypes
     WATER
 };
 
-class Block {
-public:
-    Block(Rectangle rect) : rect(rect) {};
-    virtual ~Block() { };
-    Rectangle rect;
-    Color color;
-    GridTypes gridType;
-    virtual void Move(std::string nextGridKey, int newPosX, int newPosY) = 0;
-    virtual void Update() = 0;
-    virtual void Draw()
-    {
-        DrawRectangle(rect.x, rect.y, rect.width, rect.height, color);
-    }
-    
+inline std::unordered_map<GridTypes, Color> gridTypeColors = {
+    {EMPTY, BLANK},
+    {SAND, YELLOW},
+    {WATER, BLUE}
+};
+
+struct Block {
+    Color color{};
+    GridTypes gridType{};
 };
 

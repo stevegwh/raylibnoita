@@ -7,4 +7,4 @@
 constexpr double moveThreshold = 0.001;
 constexpr int screenWidth = 640;
 constexpr int screenHeight = 480;
-#define GRIDSIZE 4
+#define BLOCK_SIZE 4
