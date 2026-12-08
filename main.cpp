@@ -1,12 +1,10 @@
-#include <raylib.h>
-#include "Grid.hpp"
 #include "Block.hpp"
 #include "Constants.hpp"
-
+#include "Grid.hpp"
+#include <raylib.h>
 
 bool canMove;
 double timer;
-
 
 //------------------------------------------------------------------------------------
 // Program main entry point
@@ -16,20 +14,19 @@ int main()
     // Initialization
     //--------------------------------------------------------------------------------------
     InitWindow(screenWidth, screenHeight, "Noita Rip Off");
-    
 
-    SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
+    SetTargetFPS(60); // Set our game to run at 60 frames-per-second
     //---------------------------------------------------------------------------------------
     // Main game loop
     Grid grid;
-    
-    while (!WindowShouldClose())    // Detect window close button or ESC key
+
+    while (!WindowShouldClose()) // Detect window close button or ESC key
     {
         // Update
         //----------------------------------------------------------------------------------
-        
-        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT)
-        || IsMouseButtonDown(MOUSE_BUTTON_MIDDLE))
+
+        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT) ||
+            IsMouseButtonDown(MOUSE_BUTTON_MIDDLE))
         {
             float x, y;
             x = GetMousePosition().x / BLOCK_SIZE;
@@ -37,14 +34,14 @@ int main()
 
             if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
             {
-                if (grid.GetBlockAtPos(x, y).gridType == EMPTY)
+                if (grid.GetBlockAtPos(x, y).block_type == EMPTY)
                 {
                     grid.AddBlockAtPos(x, y, SAND);
                 }
             }
             else if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT))
             {
-                if (grid.GetBlockAtPos(x, y).gridType == EMPTY)
+                if (grid.GetBlockAtPos(x, y).block_type == EMPTY)
                 {
                     grid.AddBlockAtPos(x, y, WATER);
                 }
@@ -52,7 +49,7 @@ int main()
         }
 
         grid.Update();
-        
+
         //----------------------------------------------------------------------------------
 
         // Draw
@@ -63,8 +60,6 @@ int main()
 
         grid.Draw();
 
-        
-        
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
@@ -72,7 +67,7 @@ int main()
     // De-Initialization
     //--------------------------------------------------------------------------------------
 
-    CloseWindow();        // Close window and OpenGL context
+    CloseWindow(); // Close window and OpenGL context
     //--------------------------------------------------------------------------------------
 
     return 0;

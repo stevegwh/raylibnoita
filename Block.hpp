@@ -9,21 +9,17 @@
 
 class Grid;
 
-enum GridTypes
+enum BlockType
 {
     EMPTY,
     SAND,
     WATER
 };
 
-inline std::unordered_map<GridTypes, Color> gridTypeColors = {
-    {EMPTY, BLANK},
-    {SAND, YELLOW},
-    {WATER, BLUE}
-};
+inline std::unordered_map<BlockType, Color> block_colors = {{EMPTY, BLANK}, {SAND, YELLOW}, {WATER, BLUE}};
 
-struct Block {
+struct Block
+{
     Color color{};
-    GridTypes gridType{};
+    BlockType block_type{};
 };
-
