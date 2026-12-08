@@ -12,6 +12,9 @@
 
 class Grid
 {
+    size_t frame_count = 0;
+    bool canSandEnter(int target_index) const;
+    void moveSandTo(int from_index, int to_index);
     void updateSandBlock(int index);
     void updateWaterBlock(int index);
 

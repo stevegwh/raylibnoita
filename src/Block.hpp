@@ -22,4 +22,5 @@ struct Block
 {
     Color color{};
     BlockType block_type{};
+    bool is_falling{};
 };
